@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Transcript Key Questions</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="bar">
+      <span class="lecture" id="lecture">Transcript Key Questions</span>
+      <span class="count" id="count"></span>
+    </header>
+
+    <!-- Upload -->
+    <section class="screen" id="screen-upload" hidden>
+      <div class="slip">
+        <h1 class="slip-title">Revise a lecture</h1>
+        <p class="slip-lede">Upload the lecture's transcript and get multiple-choice questions on its most important ideas.</p>
+
+        <label class="field drop" id="drop">
+          <span class="field-label">Transcript</span>
+          <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span class="drop-body">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg>
+            <span id="file-name">Choose a .docx file or drop it here</span>
+          </span>
+          <span class="field-meta" id="file-meta"></span>
+        </label>
+
+        <div class="field row">
+          <span class="field-label" id="n-label">Questions</span>
+          <div class="stepper" role="group" aria-labelledby="n-label">
+            <button type="button" class="step" id="n-down" aria-label="Fewer questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <input type="number" id="n" min="1" max="25" value="10" inputmode="numeric" aria-labelledby="n-label">
+            <button type="button" class="step" id="n-up" aria-label="More questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="error" id="upload-error" role="alert"></p>
+    </section>
+
+    <!-- Generating -->
+    <section class="screen" id="screen-generating" hidden>
+      <ol class="route" id="route-gen" aria-hidden="true"></ol>
+      <div class="slip">
+        <div class="meta"><div>Question<strong>--</strong></div><div>Score<strong>--</strong></div><div>Status<strong>WAIT</strong></div></div>
+        <div class="q-skel" aria-hidden="true"><i></i><i></i><i class="short"></i></div>
+      </div>
+      <div class="options" aria-hidden="true"><div class="opt-blank"><span class="mark">A</span></div><div class="opt-blank"><span class="mark">B</span></div><div class="opt-blank"><span class="mark">C</span></div><div class="opt-blank"><span class="mark">D</span></div></div>
+      <p class="wait" role="status">Writing <span id="gen-n">10</span> questions with Gemini. This can take up to a minute; you can close this popup and come back.</p>
+    </section>
+
+    <!-- Quiz -->
+    <section class="screen" id="screen-quiz" hidden>
+      <ol class="route" id="route" aria-label="Progress"></ol>
+      <div class="slip">
+        <div class="meta">
+          <div>Question<strong id="q-no">01 / 10</strong></div>
+          <div>Score<strong id="q-score">00</strong></div>
+          <div>Status<strong id="q-status">OPEN</strong></div>
+        </div>
+        <p class="question" id="question"></p>
+        <span class="stamp" id="stamp" hidden></span>
+      </div>
+      <div class="options" id="options" role="group" aria-labelledby="question"></div>
+      <p class="why" id="why" aria-live="polite"></p>
+    </section>
+
+    <!-- Done -->
+    <section class="screen" id="screen-done" hidden>
+      <ol class="route" id="route-done" aria-label="Results by question"></ol>
+      <div class="slip result">
+        <div class="meta">
+          <div>Questions<strong id="final-q">10</strong></div>
+          <div>Missed<strong id="final-missed">00</strong></div>
+          <div>Status<strong id="final-status">CHARTED</strong></div>
+        </div>
+        <div class="score-block">
+          <p class="score"><strong id="final-score">0</strong><span id="final-total">/ 10</span></p>
+          <p class="result-line" id="result-line"></p>
+        </div>
+        <span class="stamp cnf" id="final-stamp">CNF</span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="foot-meta" id="foot-meta"></span>
+      <div class="foot-actions" id="foot-actions"></div>
+    </footer>
+  </div>
+
+  <script src="lib/mammoth.browser.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

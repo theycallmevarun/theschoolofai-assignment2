@@ -1,0 +1,26 @@
+# Secrets (copy config.example.js to config.js and add your key)
+config.js
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Packaged extension builds
+*.zip
+*.crx
+*.pem
+
+# Local tool settings and caches
+/claude/
+.impeccable/config.local.json
+.impeccable/hook.cache.json

@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T09:19:22.029015+00:00",
+  "title": "Design System: Transcript Key Questions",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "tonalRamp": [
+          "#4a4443",
+          "#7b726f",
+          "#ac9f9b",
+          "#d8c8c3",
+          "#f8eae6",
+          "#faf1ee",
+          "#fcf7f6",
+          "#fefcfc"
+        ]
+      },
+      "slip": {
+        "role": "neutral",
+        "displayName": "Slip Stock",
+        "tonalRamp": [
+          "#4b4847",
+          "#7e7876",
+          "#b0a8a5",
+          "#ddd3d0",
+          "#fcf4f1",
+          "#fdf8f6",
+          "#fefbfa",
+          "#fffefd"
+        ]
+      },
+      "slip-hover": {
+        "role": "neutral",
+        "displayName": "Pressed Slip"
+      },
+      "print": {
+        "role": "primary",
+        "displayName": "Ink-Violet Print",
+        "tonalRamp": [
+          "#0e0d25",
+          "#18153d",
+          "#211d55",
+          "#29256b",
+          "#635f9b",
+          "#9794bc",
+          "#c5c3da",
+          "#eaeaf2"
+        ]
+      },
+      "print-deep": {
+        "role": "primary",
+        "displayName": "Deep Print"
+      },
+      "print-soft": {
+        "role": "primary",
+        "displayName": "Faded Print",
+        "tonalRamp": [
+          "#1b1a2e",
+          "#2e2b4c",
+          "#403c6a",
+          "#504c86",
+          "#8480b2",
+          "#adaacc",
+          "#d1d0e2",
+          "#efeef5"
+        ]
+      },
+      "print-faint": {
+        "role": "primary",
+        "displayName": "Ghost Print"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#09090d",
+          "#100e16",
+          "#16141e",
+          "#1b1a26",
+          "#575660",
+          "#8f8e95",
+          "#c0c0c4",
+          "#e9e8ea"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "#121019",
+          "#1e1c29",
+          "#292639",
+          "#343048",
+          "#6c697d",
+          "#9d9ba8",
+          "#c8c7cf",
+          "#ebebee"
+        ]
+      },
+      "cnf": {
+        "role": "secondary",
+        "displayName": "CNF Green",
+        "tonalRamp": [
+          "#092515",
+          "#0f3d22",
+          "#155530",
+          "#1a6b3d",
+          "#569b74",
+          "#8ebca2",
+          "#c0dacb",
+          "#e8f2ec"
+        ]
+      },
+      "cnf-tint": {
+        "role": "secondary",
+        "displayName": "CNF Tint",
+        "tonalRamp": [
+          "#444846",
+          "#727874",
+          "#9fa9a2",
+          "#c8d4cc",
+          "#eaf4ee",
+          "#f1f8f4",
+          "#f7fbf9",
+          "#fcfefd"
+        ]
+      },
+      "miss": {
+        "role": "secondary",
+        "displayName": "Miss Red",
+        "tonalRamp": [
+          "#370f0d",
+          "#5c1815",
+          "#81221d",
+          "#a22b25",
+          "#ca645f",
+          "#dc9894",
+          "#ebc5c3",
+          "#f8eaea"
+        ]
+      },
+      "miss-tint": {
+        "role": "secondary",
+        "displayName": "Miss Tint",
+        "tonalRamp": [
+          "#4a4241",
+          "#7c6e6c",
+          "#ae9a97",
+          "#dac2be",
+          "#fae5e2",
+          "#fceeec",
+          "#fdf5f4",
+          "#fefcfb"
+        ]
+      },
+      "miss-ink": {
+        "role": "secondary",
+        "displayName": "Miss Ink"
+      }
+    },
+    "typographyMeta": {
+      "score": {
+        "displayName": "Score",
+        "purpose": "Final score figure only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Upload slip heading."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "The question on the slip."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Options, buttons, result line."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Ledes, explanation, wait copy, errors."
+      },
+      "strip": {
+        "displayName": "Strip",
+        "purpose": "Header strip lecture name, uppercase."
+      },
+      "field-label": {
+        "displayName": "Field Label",
+        "purpose": "Uppercase mono names over fields."
+      },
+      "field-value": {
+        "displayName": "Field Value",
+        "purpose": "Tabular zero-padded values and status codes."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Verdict stamp text."
+      },
+      "mark": {
+        "displayName": "Mark",
+        "purpose": "A-D letter in option cells."
+      }
+    },
+    "shadows": [
+      {
+        "name": "press-hint",
+        "value": "0 1px 4px rgba(47, 42, 122, 0.14)",
+        "purpose": "Option hover."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 2px 6px rgba(47, 42, 122, 0.3)",
+        "purpose": "Primary button hover."
+      },
+      {
+        "name": "sheet",
+        "value": "0 8px 30px rgba(47, 42, 122, 0.18)",
+        "purpose": "Popup sheet when opened as a browser tab."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Ease-out for the stamp and route stops."
+      },
+      {
+        "name": "stamp",
+        "value": "260ms ease; rotate(-7deg) scale(1.6) opacity 0.2 -> scale(1) opacity 0.9",
+        "purpose": "The one authored motion: the verdict stamp landing."
+      },
+      {
+        "name": "stop",
+        "value": "200ms ease on transform and background-color",
+        "purpose": "Route stop advancing and filling."
+      },
+      {
+        "name": "hover",
+        "value": "150ms on background-color, border-color, box-shadow",
+        "purpose": "Button, option and field hover fills."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.4s linear infinite",
+        "purpose": "Skeleton bars while generating."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition none",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "popup",
+        "value": "420x600 fixed"
+      }
+    ],
+    "states": [
+      {
+        "code": "OPEN",
+        "meaning": "Question unanswered",
+        "color": "ink"
+      },
+      {
+        "code": "WAIT",
+        "meaning": "Questions generating",
+        "color": "ink"
+      },
+      {
+        "code": "CNF",
+        "meaning": "Answered correctly",
+        "color": "cnf"
+      },
+      {
+        "code": "MISS",
+        "meaning": "Answered wrongly",
+        "color": "miss"
+      },
+      {
+        "code": "CHARTED",
+        "meaning": "Quiz complete",
+        "color": "ink"
+      },
+      {
+        "code": "PART CNF",
+        "meaning": "Final stamp, score at least half but not perfect",
+        "color": "cnf"
+      },
+      {
+        "code": "RETRY",
+        "meaning": "Final stamp, score below half",
+        "color": "miss"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single forward action, bottom-right in the footer.",
+      "html": "<button class=\"ds-btn\">Next stop <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--print);border-radius:4px;background:var(--print);color:#fff;font:600 14px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms,box-shadow 150ms;} .ds-btn:hover:not(:disabled){background:#241f63;box-shadow:0 2px 6px rgba(47,42,122,0.3);} .ds-btn:focus-visible{outline:2px solid var(--print);outline-offset:2px;} .ds-btn:disabled{background:var(--print-faint);border-color:transparent;cursor:not-allowed;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary footer action beside the primary, e.g. Retry.",
+      "html": "<button class=\"ds-btn ds-ghost\">Retry</button>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--print);border-radius:4px;background:var(--print);color:#fff;font:600 14px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms,box-shadow 150ms;} .ds-btn:hover:not(:disabled){background:#241f63;box-shadow:0 2px 6px rgba(47,42,122,0.3);} .ds-btn:focus-visible{outline:2px solid var(--print);outline-offset:2px;} .ds-btn:disabled{background:var(--print-faint);border-color:transparent;cursor:not-allowed;} .ds-ghost{background:transparent;color:var(--print);} .ds-ghost:hover:not(:disabled){background:var(--slip);box-shadow:none;}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "link",
+      "description": "Mono uppercase footer link for low-priority actions.",
+      "html": "<button class=\"ds-link\">New quiz</button>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-link{border:0;background:none;color:var(--print);font:11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:0.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;} .ds-link:focus-visible{outline:2px solid var(--print);outline-offset:2px;}"
+    },
+    {
+      "name": "Answer Options",
+      "kind": "custom",
+      "refersTo": "option",
+      "description": "Four boxed options with fixed A-D mark cells, shown after a wrong answer.",
+      "html": "<div class=\"ds-opts\"><button class=\"ds-opt wrong\"><span class=\"ds-mark\">A</span><span>To reduce the number of API calls</span></button><button class=\"ds-opt correct\"><span class=\"ds-mark\">B</span><span>So the model can reason over real data</span></button><button class=\"ds-opt dim\"><span class=\"ds-mark\">C</span><span>Because tools cannot return plain text</span></button><button class=\"ds-opt\"><span class=\"ds-mark\">D</span><span>To cache the conversation</span></button></div>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-mark{flex:none;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--print);border-radius:3px;color:var(--print);font:700 11px/1 var(--mono);}.ds-opts{display:grid;gap:8px;background:var(--paper);padding:12px;} .ds-opt{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;text-align:left;color:var(--ink);font:14px/1.4 var(--sans);background:var(--slip);border:1px solid var(--print);border-radius:4px;cursor:pointer;transition:background-color 150ms,border-color 150ms;} .ds-opt:hover{background:#fff7f4;box-shadow:0 1px 4px rgba(47,42,122,0.14);} .ds-opt:focus-visible{outline:2px solid var(--print);outline-offset:2px;} .ds-opt.correct{background:var(--cnf-tint);border-color:var(--cnf);} .ds-opt.correct .ds-mark{background:var(--cnf);border-color:var(--cnf);color:#fff;} .ds-opt.wrong{background:var(--miss-tint);border-color:var(--miss);} .ds-opt.wrong .ds-mark{background:var(--miss);border-color:var(--miss);color:#fff;} .ds-opt.dim{color:var(--ink-soft);border-color:var(--print-faint);} .ds-opt.dim .ds-mark{border-color:var(--print-faint);color:var(--print-soft);}"
+    },
+    {
+      "name": "Slip Panel with Stamp",
+      "kind": "card",
+      "refersTo": "slip-panel",
+      "description": "Segmented meta fields over the question, with the verdict stamp overhanging.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-slip\"><div class=\"ds-meta\"><div>Question<strong>04 / 10</strong></div><div>Score<strong>02</strong></div><div>Status<strong class=\"miss\">MISS</strong></div></div><p class=\"ds-q\">Why does an agent feed a tool's result back into the model?</p><span class=\"ds-stamp\">MISS</span></div></div>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-wrap{background:var(--paper);padding:14px 14px 24px;} .ds-slip{position:relative;background:var(--slip);border:1px solid var(--print);border-radius:4px;} .ds-meta{display:flex;border-bottom:1px dashed var(--print);} .ds-meta>div{flex:1;padding:6px 10px;border-right:1px dashed var(--print);color:var(--print);font:500 11px/1.3 var(--mono);letter-spacing:0.08em;text-transform:uppercase;} .ds-meta>div:last-child{border-right:0;} .ds-meta strong{display:block;margin-top:1px;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:0.02em;font-variant-numeric:tabular-nums;} .ds-meta .miss{color:var(--miss);} .ds-q{padding:12px 12px 14px;font:600 16px/1.38 var(--sans);color:var(--ink);} .ds-stamp{position:absolute;right:12px;bottom:-14px;padding:2px 9px;border:3px solid currentColor;border-radius:3px;mix-blend-mode:multiply;opacity:0.9;font:800 15px/1.2 var(--mono);letter-spacing:0.12em;transform:rotate(-7deg);color:var(--miss);animation:ds-stamp 260ms var(--ease);} @keyframes ds-stamp{from{transform:rotate(-7deg) scale(1.6);opacity:0.2;}to{transform:rotate(-7deg) scale(1);opacity:0.9;}}"
+    },
+    {
+      "name": "Route Strip",
+      "kind": "nav",
+      "refersTo": "route",
+      "description": "One stop per question: confirmed green, missed red, current enlarged.",
+      "html": "<ol class=\"ds-route\"><li class=\"passed done\"><span class=\"ds-stop\"></span></li><li class=\"passed missed\"><span class=\"ds-stop\"></span></li><li class=\"passed done\"><span class=\"ds-stop\"></span></li><li class=\"passed now\"><span class=\"ds-stop\"></span></li><li><span class=\"ds-stop\"></span></li><li><span class=\"ds-stop\"></span></li><li><span class=\"ds-stop\"></span></li></ol>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-route{list-style:none;display:flex;align-items:center;padding:16px 8px 14px;margin:0;background:var(--paper);} .ds-route li{display:flex;align-items:center;flex:1;} .ds-route li:first-child{flex:none;} .ds-route li::before{content:'';flex:1;height:2px;background:var(--print-faint);} .ds-route li:first-child::before{display:none;} .ds-route li.passed::before{background:var(--print);} .ds-stop{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--print);background:var(--paper);transition:transform 200ms var(--ease);} .ds-route .done .ds-stop{background:var(--cnf);border-color:var(--cnf);} .ds-route .missed .ds-stop{background:var(--miss);border-color:var(--miss);} .ds-route .now .ds-stop{transform:scale(1.5);background:var(--print);}"
+    },
+    {
+      "name": "Question Stepper",
+      "kind": "input",
+      "refersTo": "stepper-input",
+      "description": "Bordered minus / number / plus group for choosing 1-25 questions.",
+      "html": "<div class=\"ds-stepper\"><button class=\"ds-step\" aria-label=\"Fewer\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M6 12h12\"/></svg></button><input class=\"ds-num\" type=\"text\" value=\"10\"><button class=\"ds-step\" aria-label=\"More\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 6v12M6 12h12\"/></svg></button></div>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-stepper{display:inline-flex;border:1px solid var(--print);border-radius:4px;overflow:hidden;} .ds-num{width:48px;border:0;border-left:1px solid var(--print);border-right:1px solid var(--print);background:#fff;color:var(--ink);text-align:center;font:700 15px var(--mono);font-variant-numeric:tabular-nums;} .ds-num:focus-visible{outline:2px solid var(--print);outline-offset:-3px;} .ds-step{width:34px;height:34px;display:grid;place-items:center;border:0;background:var(--slip);color:var(--print);cursor:pointer;} .ds-step:hover{background:#fff7f4;} .ds-step:focus-visible{outline:2px solid var(--print);outline-offset:-3px;}"
+    },
+    {
+      "name": "Transcript Drop Zone",
+      "kind": "input",
+      "refersTo": "drop",
+      "description": "Dashed file field that turns solid once a .docx is chosen.",
+      "html": "<label class=\"ds-drop\"><span class=\"ds-label\">Transcript</span><span class=\"ds-drop-body\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M12 17v-6M9 14l3-3 3 3\"/></svg>Choose a .docx file or drop it here</span></label>",
+      "css": ":host{--paper:#f6e3de;--slip:#fbf0ec;--print:#2f2a7a;--print-soft:#5b5698;--print-faint:rgba(47,42,122,0.28);--ink:#1f1d2b;--ink-soft:#3b3752;--cnf:#1e7a45;--cnf-tint:#e3f1e8;--miss:#b8312a;--miss-tint:#f8dcd8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-drop{display:block;background:var(--slip);padding:10px 14px 12px;border-top:1px dashed var(--print);cursor:pointer;} .ds-label{display:block;margin-bottom:6px;color:var(--print);font:500 11px/1.3 var(--mono);letter-spacing:0.08em;text-transform:uppercase;} .ds-drop-body{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1.5px dashed var(--print);border-radius:4px;color:var(--print);font:600 14px/1.45 var(--sans);transition:background-color 150ms;} .ds-drop:hover .ds-drop-body{background:#fff7f4;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rail Reservation Slip",
+    "overview": "The product is printed, not rendered. Every screen is a pink security-paper ground carrying a lighter slip panel ruled in ink-violet, the way an Indian Railways reservation form is printed in one ink on tinted stock. A lecture is a journey and each question is a stop on it: the route strip fills in green and red as stops are confirmed or missed, and each answer is struck with a rubber stamp. Progress reads as a form being completed by the clerk, not as a bar filling up.\n\nDensity is that of a form: compact segmented fields, dashed dividers between them, small monospace labels over bold tabular values. The prose that a student actually reads (the question, the options, the one-line why) is set in the system sans at comfortable size; everything that is a label, count, code or figure is monospace. The popup is a fixed 420x600 sheet with a printed header strip and footer strip, and only the middle scrolls.\n\nColor is restrained to one ink plus two verdict inks. Violet carries all structure and the primary action; green and red appear only as outcomes. The default white card with a blue progress bar is the explicit anti-reference.",
+    "keyCharacteristics": [
+      "One print ink (violet) on two paper tones; verdict green and red only for outcomes.",
+      "Monospace, uppercase, tracked labels over bold tabular figures; sans for reading text.",
+      "Segmented meta fields with dashed rules, solid 2px rules for header and footer strips.",
+      "A route strip of circular stops, one per question.",
+      "A rotated, multiplied rubber stamp as the single authored motion.",
+      "A fixed A-D mark cell on every option."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Structure is printed in violet only. Borders, rules, labels and the primary action never take another hue; there is no grey UI.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict Ink Rule",
+        "body": "Green and red appear only as the outcome of an answer (or an error). They never decorate, never mark navigation, and never appear before the student commits.",
+        "section": "colors"
+      },
+      {
+        "name": "The Held Alert Rule",
+        "body": "A wrong answer keeps its red option, red mark cell, red stop and MISS stamp on screen until the student moves to the next stop; it is never auto-dismissed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number is monospace with tabular numerals, and counters are zero-padded to two digits so fields never jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Status Code Rule",
+        "body": "Machine states are short uppercase codes set in field-value or stamp type: `OPEN` (unanswered), `WAIT` (generating), `CNF` (correct), `MISS` (wrong), `CHARTED` (quiz complete), and on the final stamp `CNF` / `PART CNF` / `RETRY`. New states follow the same pattern: one to two words, railway-clerk register.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bottom-Right Departure Rule",
+        "body": "The single forward action (\"Next stop\", \"Generate\", \"New quiz\") always sits at the footer's right edge; secondary actions sit to its left as ghost buttons or mono text links.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Nothing has a shadow at rest inside the sheet. Shadows are violet-tinted, soft, and appear only on hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print all structure in ink-violet (`print`) on the two paper tones; keep green and red for verdicts and errors.",
+      "**Do** set every label, count, code and figure in monospace with tabular numerals, zero-padded to two digits.",
+      "**Do** report state as an uppercase status code (OPEN, WAIT, CNF, MISS, CHARTED) in a meta field, and stamp the verdict.",
+      "**Do** keep the fixed A-D mark cell on every answer option, including skeleton blanks.",
+      "**Do** hold a wrong answer in red until the student moves on.",
+      "**Do** separate fields with 1px dashed print rules and bound the sheet with 2px solid print strips.",
+      "**Do** put the one forward action bottom-right in the footer."
+    ],
+    "donts": [
+      "**Don't** use the default white card with a blue progress bar; progress is the route strip of stops.",
+      "**Don't** introduce grey UI, a second accent hue, or color on structure that isn't violet.",
+      "**Don't** set questions or answers in monospace, or labels and figures in the sans.",
+      "**Don't** add shadows at rest or hard offset shadows; depth is paper tone and ink rules.",
+      "**Don't** round past 4px on rectangles; only route stops are circular.",
+      "**Don't** add motion beyond the stamp, the route-stop transition, and short hover fills; everything stops under reduced motion."
+    ]
+  }
+}

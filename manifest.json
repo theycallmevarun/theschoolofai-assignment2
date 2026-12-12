@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Transcript Key Questions",
+  "version": "2.0.0",
+  "description": "Upload a lecture transcript (.docx) and revise with multiple-choice questions on its most important ideas.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Transcript Key Questions",
+    "default_popup": "popup.html"
+  }
+}

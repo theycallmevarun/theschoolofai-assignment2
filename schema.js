@@ -1,8 +1,8 @@
-// Schema and validation for the multiple-choice questions Gemini returns.
+// Schema and validation for the multiple-choice questions the model returns.
 //
 // Two layers:
-//   1. QUIZ_RESPONSE_SCHEMA is sent to Gemini as `responseSchema`, so the model is
-//      constrained to produce JSON of this shape.
+//   1. QUIZ_RESPONSE_SCHEMA is sent to Claude as a structured-output format, so the
+//      model is constrained to produce JSON of this shape.
 //   2. validateQuizResponse() checks the parsed reply anyway, because the schema
 //      can't express every rule (unique options, non-blank text, no "all of the above",
 //      no duplicate questions) and the model can still return bad values.
@@ -17,37 +17,37 @@ const LIMITS = {
 };
 const BANNED_OPTION = /\b(all|none|both|neither) of the (above|options)\b/i;
 
-// Gemini's responseSchema format (an OpenAPI 3.0 subset, uppercase type names).
+// JSON Schema sent to Claude as output_config.format. Structured outputs support only part
+// of JSON Schema (no item-count limits, no numeric ranges), so the 4-option rule is in the
+// description and enforced by validateQuestion(); correctIndex uses an enum instead of a range.
 const QUIZ_RESPONSE_SCHEMA = {
-  type: "OBJECT",
+  type: "object",
   properties: {
     questions: {
-      type: "ARRAY",
+      type: "array",
       items: {
-        type: "OBJECT",
+        type: "object",
         properties: {
-          question: { type: "STRING", description: "The question, under 30 words." },
+          question: { type: "string", description: "The question, under 30 words." },
           options: {
-            type: "ARRAY",
-            description: "Exactly 4 answer options, each under 18 words.",
-            items: { type: "STRING" },
-            minItems: OPTION_COUNT,
-            maxItems: OPTION_COUNT,
+            type: "array",
+            description: "Exactly 4 distinct answer options, each under 18 words.",
+            items: { type: "string" },
           },
           correctIndex: {
-            type: "INTEGER",
+            type: "integer",
+            enum: [0, 1, 2, 3],
             description: "Zero-based index of the correct option in `options`.",
-            minimum: 0,
-            maximum: OPTION_COUNT - 1,
           },
-          explanation: { type: "STRING", description: "One sentence on why the correct option is right." },
+          explanation: { type: "string", description: "One sentence on why the correct option is right." },
         },
         required: ["question", "options", "correctIndex", "explanation"],
-        propertyOrdering: ["question", "options", "correctIndex", "explanation"],
+        additionalProperties: false,
       },
     },
   },
   required: ["questions"],
+  additionalProperties: false,
 };
 
 const isNonBlankString = (v) => typeof v === "string" && v.trim().length > 0;

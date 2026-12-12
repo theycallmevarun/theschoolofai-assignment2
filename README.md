@@ -1,17 +1,17 @@
 # Transcript Key Questions
 
-A Chrome extension that turns a lecture transcript (`.docx`) into 4-option multiple-choice questions on the lecture's most important ideas, answered one at a time inside the popup. It uses the free tier of Google's Gemini API.
+A Chrome extension that turns a lecture transcript (`.docx`) into 4-option multiple-choice questions on the lecture's most important ideas, answered one at a time inside the popup. It uses the Claude API with Claude Haiku 5.5, the cheapest Claude model.
 
 ## Setup
-1. Get a free API key at https://aistudio.google.com/apikey.
-2. Open `config.js` and replace `PASTE_YOUR_KEY_HERE` with your key. (`config.js` is git-ignored; `config.example.js` is the template.)
+1. Create an API key in the Claude Console at https://platform.claude.com/settings/keys and add a little credit (a quiz costs well under one cent).
+2. Copy `config.example.js` to `config.js`, open it, and replace `PASTE_YOUR_KEY_HERE` in `ANTHROPIC_API_KEY` with your key. (`config.js` is git-ignored.)
 3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose this folder. After editing any file, click the extension's reload icon.
 
 ## Use
 Click the extension icon. Upload the transcript `.docx`, choose how many questions (1-25), and click **Generate quiz**. Answer with a click or the keys A-D / 1-4, and press Enter for the next question. You can close the popup at any time, including while questions are being generated; reopening it picks up where you left off.
 
 ## Question schema and validation
-Each question Gemini returns has this shape:
+Each question Claude returns has this shape:
 
 ```json
 {
@@ -22,9 +22,9 @@ Each question Gemini returns has this shape:
 }
 ```
 
-There are two layers of checks, both in `schema.js`:
+There are three layers, in `schema.js` and `llm.js`:
 
-1. **Schema (sent to Gemini).** `QUIZ_RESPONSE_SCHEMA` is sent as the request's `responseSchema`, so Gemini must reply with JSON of the form `{ "questions": [...] }`, where every question has all four fields, exactly 4 options and a `correctIndex` between 0 and 3.
+1. **Schema (sent to Claude).** `QUIZ_RESPONSE_SCHEMA` is a JSON Schema sent as the request's structured-output format (`output_config.format`), so Claude must reply with JSON of the form `{ "questions": [...] }`, where every question has all four fields and a `correctIndex` of 0, 1, 2 or 3. Structured outputs can't limit how many items an array has, so "exactly 4 options" is stated in the schema's description and enforced by the validation.
 2. **Validation (run on the reply).** The schema can't express every rule, and a model can still return bad values, so `validateQuizResponse()` checks every question again. A question is dropped if:
    - the question or explanation is missing, blank or too long
    - it doesn't have exactly 4 options, or an option is blank, too long or repeated (ignoring case and spaces)
@@ -32,27 +32,39 @@ There are two layers of checks, both in `schema.js`:
    - `correctIndex` isn't a whole number from 0 to 3
    - it repeats an earlier question
 
-   If the reply as a whole has the wrong shape, generation fails with an error. Otherwise bad questions are dropped and the reasons are logged to the service worker console (`chrome://extensions` → **Inspect views: service worker**). Generation fails only if no questions survive. Text is trimmed and the list is cut to the number of questions you asked for.
+   A reply also fails if it isn't valid JSON or has fewer valid questions than you asked for.
+3. **Retry once, with the error.** If the reply fails validation, `generateQuiz()` in `llm.js` sends one more request containing Claude's reply and the exact validation errors (for example `question 3: correctIndex must be between 0 and 3 (got 4)`), and asks for the corrected JSON. It never retries more than once. If the retry fails too, the quiz uses the valid questions it has; it fails only if there are none.
+
+Each attempt and its errors are logged to the service worker console (`chrome://extensions` → **Inspect views: service worker**).
 
 After validation, `background.js` shuffles each question's options, because models tend to put the right answer in the same position.
 
-Run the validation tests with Node 18 or later (nothing to install):
+Run the tests with Node 18 or later (nothing to install; no API calls, `fetch` is faked):
 
 ```bash
 node --test tests/
 ```
 
+## Benchmark
+`bench/run.js` runs the baseline task set (each transcript you give it, at 5, 10 and 15 questions) on two models, Claude Haiku 5.5 and Claude Sonnet 5.5 by default, using the same prompt, schema, validation and retry as the extension. It records success, valid-JSON rate, latency and cost, and writes the table to `RESULTS.md`:
+
+```bash
+node bench/run.js path/to/transcript.docx
+```
+
+This spends real API credit (roughly a few cents for the whole run).
+
 ## Notes
-- By default the extension uses the newest Gemini Flash model your key can access. To use a particular one, set `MODEL` at the top of `background.js`.
-- The key is readable by anyone who has a copy of this folder or extension. Keep it to yourself; don't publish the extension with your key in it.
-- On the free tier, Google may use your prompts to improve its products.
-- The free tier limits how many requests you can make per minute and per day. If you hit the limit, wait a minute.
+- The model is `MODEL` at the top of `background.js` (`claude-haiku-5-5`).
+- The key is readable by anyone who has a copy of this folder or extension. Keep it to yourself; don't publish the extension with your key in it. Setting a monthly spend limit in the Claude Console caps the damage if it leaks.
 
 ## Files
 - `manifest.json`: extension config (Manifest V3)
 - `popup.html`, `popup.css`, `popup.js`: the whole app (upload, quiz, score)
-- `background.js`: calls Gemini in the background so generation survives the popup closing
-- `schema.js`: the response schema sent to Gemini and the validation of its reply
-- `tests/schema.test.js`: tests for the validation
-- `config.js`: your Gemini API key (not committed)
+- `background.js`: runs generation in the background so it survives the popup closing
+- `llm.js`: the Claude API call, validation of each reply, and the retry
+- `schema.js`: the JSON Schema sent to Claude and the rules each question must pass
+- `tests/`: tests for the validation and the retry
+- `bench/run.js`: the two-model benchmark that writes `RESULTS.md`
+- `config.js`: your Claude API key (not committed)
 - `lib/mammoth.browser.min.js`: mammoth.js 1.8.0, which reads `.docx` files
